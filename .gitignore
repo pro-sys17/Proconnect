@@ -5,6 +5,9 @@ client_android/build/
 client_android/.dart_tool/
 client_android/.pub-cache/
 client_android/.pub/
+client_android/android/.gradle/
+client_android/android/.idea/
+.idea/
 
 # System files
 .DS_Store

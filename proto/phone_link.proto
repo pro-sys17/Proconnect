@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package phonelink;
+
+option java_multiple_files = true;
+option java_package = "com.proconnect.app.proto";
+option java_outer_classname = "PhoneLinkProto";
+
+service PhoneLinkService {
+  // Unary RPC for explicit clipboard sync
+  rpc SyncClipboard (ClipboardMessage) returns (EmptyResponse);
+  
+  // Full-duplex bidirectional real-time session stream
+  rpc EstablishSession (stream ClientPayload) returns (stream ServerPayload);
+  
+  // Chunked file transfer stream
+  rpc TransferFile (stream FileChunk) returns (TransferStatus);
+
+  // SMS messaging RPCs
+  rpc GetSMSThreads (EmptyRequest) returns (SMSThreadList);
+  rpc SendSMS (SMSMessage) returns (TransferStatus);
+
+  // Remote Action RPC (Find phone alarm, hotspot toggle, camera shutter)
+  rpc TriggerRemoteAction (RemoteActionRequest) returns (RemoteActionResponse);
+}
+
+message EmptyRequest {}
+
+message EmptyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message EncryptedPayload {
+  bytes ciphertext = 1;
+  bytes iv = 2;
+  bytes auth_tag = 3;
+  bytes ephemeral_public_key = 4;
+}
+
+message ClipboardMessage {
+  string device_id = 1;
+  string content = 2;
+  int64 timestamp = 3;
+  bool is_sensitive = 4; // Indicates biometric requirement
+}
+
+message NotificationPayload {
+  string notification_id = 1;
+  string package_name = 2;
+  string app_name = 3;
+  string title = 4;
+  string body = 5;
+  bytes icon_bytes = 6;
+  int64 timestamp = 7;
+}
+
+message DeviceStatusPayload {
+  string device_name = 1;
+  int32 battery_level = 2;
+  bool is_charging = 3;
+  int32 network_latency_ms = 4;
+  string local_ip = 5;
+  string wifi_ssid = 6;
+  bool hotspot_active = 7;
+}
+
+message PairingPayload {
+  string device_id = 1;
+  string device_name = 2;
+  bytes public_key = 3;
+  string pubkey_sha256 = 4;
+  string pin_code = 5;
+  int64 timestamp = 6;
+}
+
+message FileChunk {
+  string file_id = 1;
+  string file_name = 2;
+  int64 total_bytes = 3;
+  int64 offset = 4;
+  bytes data = 5;
+  string sha256_checksum = 6;
+  bool is_final_chunk = 7;
+}
+
+message TransferStatus {
+  bool success = 1;
+  string file_id = 2;
+  int64 bytes_received = 3;
+  string status_message = 4;
+}
+
+message SMSMessage {
+  string message_id = 1;
+  string phone_number = 2;
+  string contact_name = 3;
+  string body = 4;
+  int64 timestamp = 5;
+  bool is_incoming = 6;
+}
+
+message SMSThread {
+  string thread_id = 1;
+  string phone_number = 2;
+  string contact_name = 3;
+  string last_message_body = 4;
+  int64 last_timestamp = 5;
+  int32 unread_count = 6;
+  repeated SMSMessage messages = 7;
+}
+
+message SMSThreadList {
+  repeated SMSThread threads = 1;
+}
+
+enum ActionType {
+  FIND_MY_PHONE = 0;
+  TOGGLE_HOTSPOT = 1;
+  CAMERA_SHUTTER = 2;
+  TOGGLE_SILENT_MODE = 3;
+}
+
+message RemoteActionRequest {
+  ActionType action = 1;
+  bool enable_flag = 2;
+  string parameters_json = 3;
+}
+
+message RemoteActionResponse {
+  bool success = 1;
+  ActionType action = 2;
+  string result_message = 3;
+  bytes payload_bytes = 4; // e.g. camera preview image frame
+}
+
+message ClientPayload {
+  string client_id = 1;
+  int64 timestamp = 2;
+  oneof payload {
+    ClipboardMessage clipboard = 3;
+    NotificationPayload notification = 4;
+    DeviceStatusPayload device_status = 5;
+    PairingPayload pairing = 6;
+    EncryptedPayload encrypted_data = 7;
+    SMSMessage sms = 8;
+  }
+}
+
+message ServerPayload {
+  string server_id = 1;
+  int64 timestamp = 2;
+  oneof payload {
+    ClipboardMessage clipboard = 3;
+    DeviceStatusPayload server_status = 4;
+    PairingPayload pairing = 5;
+    EncryptedPayload encrypted_data = 6;
+    RemoteActionRequest remote_action = 7;
+  }
+}

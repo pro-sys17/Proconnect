@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProConnect - Enterprise Cross-Device Integration System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="hero-glow"></div>
+
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                ⚡ ProConnect
+            </div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#security">Security & E2EE</a></li>
+                <li><a href="#downloads">Downloads</a></li>
+                <li><a href="https://github.com/proconnect/app" target="_blank">GitHub Repo</a></li>
+            </ul>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-badge">🔒 100% Zero-Cloud Local Wi-Fi Integration</div>
+            <h1>Seamless Cross-Device Sync<br>for Windows & Android</h1>
+            <p>Replicate notifications, synchronize clipboards, stream files, and manage SMS threads instantly over local Wi-Fi with E2EE Curve25519 security.</p>
+            
+            <div class="cta-buttons" id="downloads">
+                <a href="../server_windows/dist/ProConnect-Server/ProConnect-Server.exe" class="btn btn-primary" download>
+                    🪟 Download for Windows (.exe)
+                </a>
+                <a href="../client_android/build/app/outputs/flutter-apk/app-release.apk" class="btn btn-secondary" download>
+                    📱 Download Android App (.apk)
+                </a>
+            </div>
+        </header>
+
+        <!-- Features Bento Grid -->
+        <section class="features" id="features">
+            <h2 class="section-title">Engineered for Power Users</h2>
+            <p class="section-subtitle">A high-performance alternative to Microsoft Phone Link with zero cloud dependence.</p>
+
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>mDNS Zero-Config Discovery</h3>
+                    <p>Uses DNS-SD (`_phonelink._tcp.local`) over UDP 5353 to instantly discover peers on your local Wi-Fi network without third-party servers.</p>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-icon">🔒</div>
+                    <h3>End-to-End Encryption (E2EE)</h3>
+                    <p>Curve25519 (X25519) ECDH key agreement with AES-256-GCM AEAD payload encryption backed by Android Keystore and Windows Credential Manager.</p>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-icon">📋</div>
+                    <h3>Universal Clipboard Sync</h3>
+                    <p>Copy text on your phone and paste on your PC instantly (and vice-versa) with optional biometric fingerprint protection for sensitive data.</p>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-icon">🔔</div>
+                    <h3>Notification Hub Mirroring</h3>
+                    <p>Mirrors phone notifications (WhatsApp, Gmail, SMS) to your Windows 11 desktop screen in real-time.</p>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-icon">💬</div>
+                    <h3>SMS Text Messaging Hub</h3>
+                    <p>Read SMS conversations and send text replies directly from your Windows PC dashboard.</p>
+                </div>
+
+                <div class="bento-card">
+                    <div class="card-icon">🔊</div>
+                    <h3>Find My Phone & Remote Tools</h3>
+                    <p>Trigger 100% volume ringer alarms even on silent mode, snap remote camera photos, and toggle mobile hotspot with 1-click.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>ProConnect Integration System &copy; 2026. Built with Python, Flutter, gRPC & PyQt6.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

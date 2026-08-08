@@ -1,0 +1,12 @@
+# Build artifacts
+server_windows/build/
+server_windows/ProConnect-Server.spec
+client_android/build/
+client_android/.dart_tool/
+client_android/.pub-cache/
+client_android/.pub/
+
+# System files
+.DS_Store
+Thumbs.db
+*.tmp
